@@ -120,4 +120,38 @@ Requires bash and g++ with C++17 support. On Windows, run it in WSL.
 | D3 | From D2, tap **Back**, tap **Series** so it reads **Parallel** → **Solve** | Req 54.5 Ω, I 220 mA, P 2.64 W. R1 120 mA, R2 60 mA, R3 40 mA, all 12 V | Test 2 |
 | D4 | **Add** → Resistor → type **0** → **Add** | Red message "Must be more than 0 Ω". Nothing is added | Test 4 (TC8) |
 | D5 | Keep adding resistors until there are 10 | The keypad shows "Circuit is full" and the 11th is refused | — |
-| D6 | **Clear**, add a
+| D6 | **Clear**, add a 2 A current source, 4 Ω and 6 Ω, set **Parallel** → **Solve** | Req 2.4 Ω, V 4.8 V, P 9.6 W. 4 Ω: 1.2 A, 5.76 W. 6 Ω: 800 mA, 3.84 W | README example |
+| D7 | After any **Solve**, go back to the circuit | Dots move along the wires. In parallel, branches with more current move faster | — |
+
+## Touch Display (ESP32)
+The same backend classes also run on an **ESP32-2432S028R** (2.8" 240×320 touch screen). Add parts with an on-screen
+keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is built, and current flow is animated after solving.
+See [Display checks](#display-checks-esp32) for how it is tested.
+
+![UI preview](Docs/ui_preview.png)
+
+Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
+The sketch keeps its own copy of `components.*` and `circuit.*`; copy them from `src/` again whenever the backend changes.
+
+## Examples
+A 12 V source with two 6 Ω resistors in series gives:
+- Equivalent resistance: 12 Ω
+- Current: 1 A
+- Each resistor: 6 V, 1 A, 6 W
+
+A 2 A current source with 4 Ω and 6 Ω in parallel gives:
+- Equivalent resistance: 2.4 Ω
+- Source: 4.8 V, 9.6 W
+- 4 Ω resistor: 4.8 V, 1.2 A, 5.76 W
+- 6 Ω resistor: 4.8 V, 0.8 A, 3.84 W
+
+## Project Status
+| Iteration | Goal | Status |
+|---|---|---|
+| 1 | Project plan and repo setup | Done |
+| 2 | Classes, menu, working code | Done |
+| 3 | Run on ESP32 board with touch display | Done |
+| 4 (Final) | Testing, bug fixes, demo (Dec 11) | Done |
+
+## Tools
+C++ · Git/GitHub · Visual Studio Code · Arduino IDE (ESP32) · Claude (front end and docs, see AI disclosure in reports)
