@@ -37,6 +37,6 @@ void   bridgeSetCurrentSource(const char *name, double amps);
 void   bridgeSetSeries(bool series);
 double bridgeEquivalentResistance();
 bool   bridgeSolve(SolveResult &out);                    //runs Circuit::solve() and reads results
-bool   bridgeRunTests(char *msg, size_t msgLen);         //PLACEHOLDER for T6
+bool   bridgeRunTests(char *msg, size_t msgLen);         //T6: runs the unit tests, msg = summary
 
 #endif

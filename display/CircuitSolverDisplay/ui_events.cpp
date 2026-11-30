@@ -456,6 +456,6 @@ void onLoadExample(int)
 void onRunTests(int)
 {
     char msg[48];
-    bool passed = bridgeRunTests(msg, sizeof(msg));   //PLACEHOLDER until T6 exists
-    uiToast(msg, passed ? TOAST_OK : TOAST_INFO);
+    bool passed = bridgeRunTests(msg, sizeof(msg));   //T6 unit tests (unit_tests.cpp)
+    uiToast(msg, passed ? TOAST_OK : TOAST_ERROR);
 }

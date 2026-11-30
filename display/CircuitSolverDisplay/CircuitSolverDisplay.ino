@@ -12,7 +12,7 @@
 //  ui_events.*         event callbacks (button taps -> backend calls)
 //  circuit_graphics.*  schematic drawing + current-flow animation
 //  backend_bridge.*    the only code that uses the backend classes (+ placeholders)
-//  components.*, circuit.*  backend, copied unchanged from src/
+//  components.*, circuit.*, unit_tests.*  backend + T6 tests, copied unchanged from src/
 
 #include "display_init.h"
 #include "app_state.h"

@@ -4,9 +4,11 @@
 
 #include <iostream>
 #include <limits>
+#include <string>
 #include "tasks.h"
 #include "components.h"
 #include "circuit.h"
+#include "unit_tests.h"
 using namespace std;
 
 //--------------------CIRCUIT STORAGE-------------------------
@@ -255,6 +257,18 @@ void task5()
     cout << "[Start Front-End Display] \n";
 
     //Georgy Rached
+    //TC24: nothing has been added yet
+    if (numResistors == 0 && !hasVoltageSource && !hasCurrentSource)
+    {
+        cout << "No circuit loaded. Add parts with option 2 first. \n";
+    }
+    //TC23: show the circuit so it can be compared with the display
+    else
+    {
+        cout << "Circuit loaded: " << numResistors << " resistor(s), Req = " << circuit.equivalentResistance() << " ohms \n";
+        cout << "Build the same circuit on the display to compare the results. \n";
+    }
+
     //The touch-screen front end runs on the ESP32 display board, not in this terminal
     cout << "The touch-screen version runs on the ESP32 display board. \n";
     cout << "Open display/CircuitSolverDisplay/CircuitSolverDisplay.ino in Arduino IDE and upload it to the board. \n";
@@ -264,4 +278,16 @@ void task6()
 {
     cout << "[Run Tests] \n";
 
+    //Runs every unit test in unit_tests.cpp (TC27)
+    //A failing test is shown as FAIL with its ID and the other tests still run (TC28)
+    //Written with assistance of Claude Opus 5.5
+    int total = 0;
+    string firstFailed;
+    int passed = runUnitTests(total, firstFailed);
+
+    cout << "\n" << passed << "/" << total << " passed \n";
+    if (passed != total)
+    {
+        cout << "First failed test: " << firstFailed << " \n";
+    }
 }
