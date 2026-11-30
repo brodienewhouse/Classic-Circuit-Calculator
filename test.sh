@@ -19,4 +19,12 @@ diff -u test/expected3.txt build/actual3.txt
 ./build/app < test/input4.txt > build/actual4.txt || true
 diff -u test/expected4.txt build/actual4.txt
 
+# Test 5: option 6 runs every unit test and all 13 pass (TC27)
+./build/app < test/input5.txt > build/actual5.txt
+diff -u test/expected5.txt build/actual5.txt
+
+# Test 6: option 5 with nothing added says no circuit is loaded (TC24)
+./build/app < test/input6.txt > build/actual6.txt
+diff -u test/expected6.txt build/actual6.txt
+
 echo "All acceptance tests passed"

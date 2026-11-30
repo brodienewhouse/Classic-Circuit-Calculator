@@ -1,2 +1,5 @@
 # Build output
 *.exe
+
+# Created by test.sh
+build/

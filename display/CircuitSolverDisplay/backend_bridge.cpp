@@ -13,7 +13,8 @@
 #include <sstream>
 #include <string>
 #include "backend_bridge.h"
-#include "circuit.h"   //backend - included last because it has 'using namespace std'
+#include "unit_tests.h"   //T6 unit tests (copied from src/)
+#include "circuit.h"      //backend - included last because it has 'using namespace std'
 
 static_assert(Circuit::MAX_RESISTORS == BRIDGE_MAX_RESISTORS,
               "BRIDGE_MAX_RESISTORS must equal Circuit::MAX_RESISTORS");
@@ -223,12 +224,26 @@ bool bridgeSolve(SolveResult &out)
     return true;
 }
 
-//--------------------BACKEND PLACEHOLDER (T6 tests)-------------------------
-//task6() in tasks.cpp is still a stub. When the test code exists, call it here and
-//return true if every test passed. The display already shows msg as a message.
-//Note: if the tests use this same circuit object, rebuild the user's circuit afterwards.
+//--------------------T6: RUN TESTS-------------------------
+//Runs the same unit tests as menu option 6 (unit_tests.cpp).
+//The tests build their own circuits, so the user's circuit on screen is not touched.
+//Every PASS/FAIL line is sent to the Serial Monitor; the screen shows the summary.
 bool bridgeRunTests(char *msg, size_t msgLen)
 {
-    snprintf(msg, msgLen, "Tests not added yet (T6)");
-    return false;
+    int total = 0;
+    int passed = 0;
+    std::string firstFailed;
+
+    std::string printed = captureCout([&]() { passed = runUnitTests(total, firstFailed); });
+    echoToSerial(printed);
+
+    if (passed == total)
+    {
+        snprintf(msg, msgLen, "%d/%d tests passed", passed, total);
+    }
+    else
+    {
+        snprintf(msg, msgLen, "%d/%d passed, %s failed", passed, total, firstFailed.c_str());
+    }
+    return passed == total;
 }

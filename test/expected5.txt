@@ -1,0 +1,35 @@
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Run Tests] 
+PASS TC6: Resistor stores its name and value (R1, 100 ohms) 
+PASS UT1: Resistor power P = V * I (6 V, 1 A -> 6 W) 
+PASS UT2: Voltage source stores V and gives P = V * I (12 V, 2 A -> 24 W) 
+PASS UT3: Current source stores I and gives P = V * I (2 A, 5 V -> 10 W) 
+PASS TC12: Series Req: 100 + 200 + 300 = 600 ohms 
+PASS TC13: Parallel Req: 100 || 300 = 75 ohms 
+PASS TC16: Empty circuit: Req = 0 and solve() reports no resistors 
+PASS TC18: 12 V across 600 ohms: I = 0.02 A, P = 0.24 W 
+PASS TC21: 0 A source: no divide by zero, no inf or nan printed 
+PASS IT1: Series 12 V, 100/200/300: I = 0.02 A, drops 2/4/6 V, P = 0.24 W 
+PASS IT2: Parallel 12 V, 100 || 300: I = 0.16 A, branches 0.12/0.04 A, P = 1.92 W 
+PASS IT3: IT1 circuit switched to parallel: Req = 54.55 ohms, I = 0.22 A 
+PASS UT4: 2 A current source into 4 || 6 ohms: V = 4.8 V, P = 9.6 W 
+
+13/13 passed 
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: Terminating Program 

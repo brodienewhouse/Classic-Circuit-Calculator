@@ -1,0 +1,23 @@
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Start Front-End Display] 
+No circuit loaded. Add parts with option 2 first. 
+The touch-screen version runs on the ESP32 display board. 
+Open display/CircuitSolverDisplay/CircuitSolverDisplay.ino in Arduino IDE and upload it to the board. 
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: Terminating Program 
