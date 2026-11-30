@@ -216,9 +216,37 @@ void task3()
 
 }
 //--------------------------------------
+//Julia Terceros
+//Calculate V, I, R, P: Solves the circuit and prints the source, equivalent resistance, total power, and each resistor's voltage, current, and power.
 void task4()
 {
     cout << "[Calculate V, I, R, P] \n";
+
+    //Check Functions
+    //Check if there is a current or voltage source
+    if (!hasVoltageSource && !hasCurrentSource){
+        cout << "No Source in circuit found. Add a Voltage or Current source. (Option 2) \n";
+        return;
+    }
+
+    //Check if Resistors are present in circuit
+    //If resistors are not present then, program returns to menu
+    if (numResistors == 0){
+        cout << "No Resistor in circuit. Please add Resistors. (Option 2) \n";
+        return;
+    }
+
+    //Checks for Short Circuit
+    if (circuit.equivalentResistance() == 0){
+        cout << "Error: Short Circuit. \n";
+        return;
+    }
+
+    //Solves V and I for the source and every resistor
+    circuit.solve();
+
+    //Prints result 
+    circuit.printResults();
 
 }
 //--------------------------------------
