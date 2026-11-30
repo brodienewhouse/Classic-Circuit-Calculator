@@ -5,11 +5,11 @@ A C++ calculator that solves **voltage (V), current (I), resistance (R) and powe
 EECE2140 team project. Instructor: Dr. Nafa Fatema.
 
 ## Team
-| Member | Role (Iteration 3) | Tasks |
+| Member | Role (Iteration 4) | Tasks |
 |---|---|---|
 | Brodie Newhouse | Developer | T2, T6 |
-| Georgy Rached | Project Leader | T1, T5 |
-| Julia Terceros | Developer | T3, T4, T6 |
+| Georgy Rached | Developer | T1, T5 |
+| Julia Terceros | Project Leader | T3, T4, T6 |
 
 ## Features
 - Add a DC voltage source or current source and one or more resistors
@@ -61,9 +61,9 @@ A 12 V source with two 6 Ω resistors in series gives:
 | Iteration | Goal | Status |
 |---|---|---|
 | 1 | Project plan and repo setup | Done |
-| 2 | Classes, menu, working code | In progress |
-| 3 | Run on STM32 board with touch display | Planned |
-| Final | Testing, bug fixes, demo (Dec 11) | Planned |
+| 2 | Classes, menu, working code | Done |
+| 3 | Run on STM32 board with touch display | Done |
+| Final | Testing, bug fixes, demo (Dec 11) | Done |
 
 ## Tools
 C++ · Git/GitHub · Visual Studio Code · Claude (front end and docs, see AI disclosure in reports)
