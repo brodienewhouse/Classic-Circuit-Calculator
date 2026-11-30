@@ -254,6 +254,10 @@ void task5()
 {
     cout << "[Start Front-End Display] \n";
 
+    //Georgy Rached
+    //The touch-screen front end runs on the ESP32 display board, not in this terminal
+    cout << "The touch-screen version runs on the ESP32 display board. \n";
+    cout << "Open display/CircuitSolverDisplay/CircuitSolverDisplay.ino in Arduino IDE and upload it to the board. \n";
 }
 //--------------------------------------
 void task6()
