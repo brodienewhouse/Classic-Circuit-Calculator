@@ -69,6 +69,43 @@ g++ -std=c++17 -o circuit src/main.cpp src/tasks.cpp src/components.cpp src/circ
 ```
 On Windows, run `circuit.exe` instead of `./circuit`. In VS Code, **Ctrl+Shift+B** runs the same build and makes `circuit_calculator.exe`.
 
+## Testing
+
+The acceptance tests feed saved keyboard input into the program and compare its output to the expected output, line by line.
+
+### Running the tests
+
+From the repo root (not `src/`):
+
+```bash
+bash test.sh
+```
+
+The script compiles everything in `src/` into `build/app`, runs each test, and prints `All acceptance tests passed` if every output matches. If a test fails, the script stops and shows a diff: lines starting with `-` are the expected output, and lines starting with `+` are what the program actually printed. The actual outputs are saved in `build/`.
+
+Requires bash and g++ with C++17 support. On Windows, run it in WSL.
+
+### Test cases
+
+| Test | Files | What it checks | Test table ID |
+|---|---|---|---|
+| 1 | `input1.txt` / `expected1.txt` | 12 V source with 100, 200 and 300 Ω in series: Req 600 Ω, I 0.02 A | TC12, IT1 |
+| 2 | `input2.txt` / `expected2.txt` | Same circuit solved in series, then switched to parallel: Req 54.5455 Ω, I 0.22 A | IT3 |
+| 3 | `input3.txt` / `expected3.txt` | Letters at the main menu end the program | TC2 |
+| 4 | `input4.txt` / `expected4.txt` | −50 Ω is refused and the program asks again; 150 Ω is accepted | TC8 |
+
+### Adding a test
+
+1. Write the answers you would type into `test/inputN.txt`, one per line, ending with `0` to exit.
+2. Run the program with that input and save the output:
+   `./build/app < test/inputN.txt > test/expectedN.txt`
+3. Open `test/expectedN.txt` and check every result by hand. Whatever is in this file becomes the definition of passing.
+4. Add these two lines to `test.sh`, above the final `echo`:
+   `./build/app < test/inputN.txt > build/actualN.txt`
+   `diff -u test/expectedN.txt build/actualN.txt`
+
+   If the program ends with an error for that test (for example, invalid input that terminates it), add `|| true` to the end of the first line.
+
 ## Touch Display (ESP32)
 The same backend classes also run on an **ESP32-2432S028R** (2.8" 240×320 touch screen). Add parts with an on-screen
 keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is built, and current flow is animated after solving.
