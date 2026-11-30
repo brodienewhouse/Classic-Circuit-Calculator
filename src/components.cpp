@@ -3,6 +3,7 @@
 // Declarations are in components.h
 
 #include <iostream>
+#include <limits>
 #include "components.h"
 using namespace std;
 
