@@ -3,6 +3,7 @@
 // Declarations are in components.h
 
 #include <iostream>
+#include <limits>
 #include "components.h"
 using namespace std;
 
@@ -23,13 +24,16 @@ Resistor::Resistor(string name, double res) {
     volts = 0;
     amps = 0;
 
-    if (res < 0) {
-        cout << "Resistance cannot be negative. " << name << ": Resistance set to 0." << endl;
-        this->res = 0;
+    // Keep asking until resistance is positive
+    while (res <= 0) {
+        cout << "Resistance must be greater than 0. Enter a new value for " << name << ": ";
+        if (!(cin >> res)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            res = 0;   // letters typed so keep asking
+        }
     }
-    else {
-        this->res = res;
-    }
+    this->res = res;
 }
 
 //-----------------Getters-----------------
