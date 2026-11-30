@@ -12,25 +12,38 @@ EECE2140 team project. Instructor: Dr. Nafa Fatema.
 | Julia Terceros | Project Leader | T3, T4, T6 |
 
 ## Features
-- Add a DC voltage source or current source and one or more resistors
+- Add a DC voltage source or current source and up to 10 resistors
 - Combine resistors in series or parallel
-- Solve V, I, R and P for each resistor using Ohm's law (V = IR) and P = VI
+- Solve V, I, R and P for the source and each resistor using Ohm's law ($V = IR$) and $P = VI$
+- Input checks: resistance must be greater than 0, letters are rejected, only one source at a time (a new one replaces the old one), and short circuits are caught before solving
+- Built-in tests that check the solver against circuits with known answers (menu option 6)
 - Text menu in the terminal
 - Touch-screen front end on an ESP32 2.8" display board: keypad, live schematic, animated current flow and a results table (see [Touch Display](#touch-display-esp32))
 
-**Out of scope:** AC circuits, capacitors and inductors, diodes and transistors, custom circuit graphs, exporting to PDF.
+**Out of scope:** mixed series-parallel combinations, AC circuits, capacitors and inductors, diodes and transistors, custom circuit graphs, exporting to PDF.
 
 ## Menu
 ```
-===== Simple Circuit Solver =====
+--- Simpler Circuit Solver Menu ---
 1. Help
-2. Add Components
-3. Series / Parallel
-4. Solve V, I, R, P
-5. Front-End Display
+2. Add Components (resistors, voltage/current sources)
+3. Series/Parallel Connection
+4. Calculate V, I, R, P
+5. Start Front-End Display
 6. Run Tests
-0. Exit
+0. Exit Program
 ```
+
+## Formulas
+Series:
+
+$$R_{eq} = R_1 + R_2 + \dots + R_n \qquad I_k = I_{total}, \quad V_k = I_{total} R_k$$
+
+Parallel:
+
+$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n} \qquad V_k = V_{total}, \quad I_k = \frac{V_{total}}{R_k}$$
+
+Source: a voltage source gives $I_{total} = V / R_{eq}$, a current source gives $V_{total} = I \, R_{eq}$. Power for every part is $P = VI$.
 
 ## File Structure
 ```
@@ -65,11 +78,17 @@ keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is bui
 Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
 The sketch keeps its own copy of `components.*` and `circuit.*`; copy them from `src/` again whenever the backend changes.
 
-## Example
+## Examples
 A 12 V source with two 6 Ω resistors in series gives:
 - Equivalent resistance: 12 Ω
 - Current: 1 A
 - Each resistor: 6 V, 1 A, 6 W
+
+A 2 A current source with 4 Ω and 6 Ω in parallel gives:
+- Equivalent resistance: 2.4 Ω
+- Source: 4.8 V, 9.6 W
+- 4 Ω resistor: 4.8 V, 1.2 A, 5.76 W
+- 6 Ω resistor: 4.8 V, 0.8 A, 3.84 W
 
 ## Project Status
 | Iteration | Goal | Status |
@@ -77,7 +96,7 @@ A 12 V source with two 6 Ω resistors in series gives:
 | 1 | Project plan and repo setup | Done |
 | 2 | Classes, menu, working code | Done |
 | 3 | Run on ESP32 board with touch display | Done |
-| Final | Testing, bug fixes, demo (Dec 11) | Done |
+| 4 (Final) | Testing, bug fixes, demo (Dec 11) | Done |
 
 ## Tools
-C++ · Git/GitHub · Visual Studio Code · Claude (front end and docs, see AI disclosure in reports)
+C++ · Git/GitHub · Visual Studio Code · Arduino IDE (ESP32) · Claude (front end and docs, see AI disclosure in reports)
