@@ -197,6 +197,13 @@ See [Display checks](#display-checks-esp32) for how it is tested.
 </tr>
 </table>
 
+#### Help screen
+<table>
+<tr>
+<td align="center"><img src="Docs/photos/11_help.jpg" width="390"><br>Help (?): how to use, formulas, <b>Load example</b> and <b>Run tests (T6)</b></td>
+</tr>
+</table>
+
 Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
 The sketch keeps its own copy of `components.*`, `circuit.*` and `unit_tests.*`; copy them from `src/` again whenever they change.
 
