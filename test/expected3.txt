@@ -1,0 +1,10 @@
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: Letters Are Not Allowed, Terminating Program

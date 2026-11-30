@@ -1,0 +1,144 @@
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Add Components] 
+1. Resistor 
+2. Voltage Source 
+3. Current Source 
+0. Back 
+Enter a Number For Your Choice: Enter a Name (e.g. R1, V1, I1): Enter Voltage (in V): Added V1: 12 V, 0 A, 0 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Add Components] 
+1. Resistor 
+2. Voltage Source 
+3. Current Source 
+0. Back 
+Enter a Number For Your Choice: Enter a Name (e.g. R1, V1, I1): Enter Resistance (ohms): Added R1: 100 ohms, 0 V, 0 A, 0 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Add Components] 
+1. Resistor 
+2. Voltage Source 
+3. Current Source 
+0. Back 
+Enter a Number For Your Choice: Enter a Name (e.g. R1, V1, I1): Enter Resistance (ohms): Added R2: 200 ohms, 0 V, 0 A, 0 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Add Components] 
+1. Resistor 
+2. Voltage Source 
+3. Current Source 
+0. Back 
+Enter a Number For Your Choice: Enter a Name (e.g. R1, V1, I1): Enter Resistance (ohms): Added R3: 300 ohms, 0 V, 0 A, 0 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Series/Parallel] 
+Choose how resistors are connected: 
+1. Series (Default) 
+2. Parallel 
+Enter option: Resistors are in: Series 
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Calculate V, I, R, P] 
+
+***Circuit Results***
+
+***Source***
+V1: 12 V, 0.02 A, 0.24 W
+Resistors in: Series
+Equivalent Resistance: 600 ohms
+Total Power: 0.24 W
+
+***Resistors***
+R1: 100 ohms, 2 V, 0.02 A, 0.04 W
+R2: 200 ohms, 4 V, 0.02 A, 0.08 W
+R3: 300 ohms, 6 V, 0.02 A, 0.12 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Series/Parallel] 
+Choose how resistors are connected: 
+1. Series (Default) 
+2. Parallel 
+Enter option: Resistors are in: Parallel 
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Calculate V, I, R, P] 
+
+***Circuit Results***
+
+***Source***
+V1: 12 V, 0.22 A, 2.64 W
+Resistors in: Parallel
+Equivalent Resistance: 54.5455 ohms
+Total Power: 2.64 W
+
+***Resistors***
+R1: 100 ohms, 12 V, 0.12 A, 1.44 W
+R2: 200 ohms, 12 V, 0.06 A, 0.72 W
+R3: 300 ohms, 12 V, 0.04 A, 0.48 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: Terminating Program 
