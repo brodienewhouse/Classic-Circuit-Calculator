@@ -167,9 +167,52 @@ void task2()
     }
 }
 //--------------------------------------
+//Julia Terceros
+//Series/Parallel: Choose how the resistors are connected (series is the default)
 void task3()
 {
     cout << "[Series/Parallel] \n";
+
+    //Check if resistors are present
+    //If no resistors are present, then program will ask user to input them.
+    if(numResistors == 0){
+        cout << "No Resistor in circuit. Please add resistors. (Option 2) \n";
+        return;
+    }
+
+    int choice = 0; //stores user input
+
+    //Program will continue asking until user chooses valid option (1 or 2)
+    while (choice != 1 && choice != 2){
+
+        cout << "Choose how resistors are connected: \n";
+        cout << "1. Series (Default) \n";
+        cout << "2. Parallel \n";
+        cout << "Enter option: ";
+        
+        cin >> choice;
+
+        //If user inputs letter, input is cleared and program asks again
+        if (!cin){
+            cout << "Invalid Input. Please Try Again: \n";
+            clearInput();
+            choice = 0;
+        //Any other number than 1 or 2, the program asks for the user again.
+        } else if (choice != 1 && choice != 2){
+            cout << "Please Choose between Option 1 and Option 2. \n";
+        }
+        //Saves the choice in shared circuit
+        if (choice == 1){
+            circuit.setSeries(true);
+            cout << "Resistors are in: Series \n";
+        //Changes setSeries to False
+        }else if (choice == 2){
+            circuit.setSeries(false);
+            cout << "Resistors are in: Parallel \n";
+        }
+
+    
+}
 
 }
 //--------------------------------------
