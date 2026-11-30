@@ -16,7 +16,7 @@ EECE2140 team project. Instructor: Dr. Nafa Fatema.
 - Combine resistors in series or parallel
 - Solve V, I, R and P for the source and each resistor using Ohm's law ($V = IR$) and $P = VI$
 - Input checks: resistance must be greater than 0, letters are rejected, only one source at a time (a new one replaces the old one), and short circuits are caught before solving
-- Built-in tests that check the solver against circuits with known answers (menu option 6)
+- Acceptance tests (`test.sh`) that feed saved keyboard input into the program and compare its output to the expected output
 - Text menu in the terminal
 - Touch-screen front end on an ESP32 2.8" display board: keypad, live schematic, animated current flow and a results table (see [Touch Display](#touch-display-esp32))
 
@@ -53,6 +53,9 @@ Source: a voltage source gives $I_{total} = V / R_{eq}$, a current source gives 
 │   ├── tasks.h / tasks.cpp   # One function per menu option (task1() ... task6())
 │   ├── components.h / .cpp   # Resistor, VoltageSource and CurrentSource classes
 │   └── circuit.h / .cpp      # Circuit class: series/parallel + V, I, R, P solver
+├── test/                     # Acceptance tests: inputN.txt (typed answers) and expectedN.txt
+├── test.sh                   # Builds the program and runs every acceptance test
+├── build/                    # Created by test.sh: compiled app and actual test outputs
 ├── display/
 │   ├── CircuitSolverDisplay/ # ESP32 touch-screen front end (Arduino sketch, T5)
 │   └── TFT_eSPI_User_Setup.h # Screen settings for the TFT_eSPI library
@@ -106,34 +109,15 @@ Requires bash and g++ with C++17 support. On Windows, run it in WSL.
 
    If the program ends with an error for that test (for example, invalid input that terminates it), add `|| true` to the end of the first line.
 
-## Touch Display (ESP32)
-The same backend classes also run on an **ESP32-2432S028R** (2.8" 240×320 touch screen). Add parts with an on-screen
-keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is built, and current flow is animated after solving.
+### Display checks (ESP32)
 
-![UI preview](Docs/ui_preview.png)
+`test.sh` tests the terminal program. The touch screen has no keyboard input to replay, so it is checked by hand on the board with the same circuits. The display rounds to 3 significant figures (54.5455 Ω shows as 54.5 Ω).
 
-Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
-The sketch keeps its own copy of `components.*` and `circuit.*`; copy them from `src/` again whenever the backend changes.
-
-## Examples
-A 12 V source with two 6 Ω resistors in series gives:
-- Equivalent resistance: 12 Ω
-- Current: 1 A
-- Each resistor: 6 V, 1 A, 6 W
-
-A 2 A current source with 4 Ω and 6 Ω in parallel gives:
-- Equivalent resistance: 2.4 Ω
-- Source: 4.8 V, 9.6 W
-- 4 Ω resistor: 4.8 V, 1.2 A, 5.76 W
-- 6 Ω resistor: 4.8 V, 0.8 A, 3.84 W
-
-## Project Status
-| Iteration | Goal | Status |
-|---|---|---|
-| 1 | Project plan and repo setup | Done |
-| 2 | Classes, menu, working code | Done |
-| 3 | Run on ESP32 board with touch display | Done |
-| 4 (Final) | Testing, bug fixes, demo (Dec 11) | Done |
-
-## Tools
-C++ · Git/GitHub · Visual Studio Code · Arduino IDE (ESP32) · Claude (front end and docs, see AI disclosure in reports)
+| Check | Steps on the screen | Expected result | Matches |
+|---|---|---|---|
+| D1 | Help (?) → **Load example** → **Solve** | Req 12 Ω, I 1 A, P 12 W. R1 and R2 each 6 V, 1 A, 6 W. Bottom line: "Used 12 W = supplied 12 W" | README example |
+| D2 | **Add** a 12 V voltage source, then 100, 200 and 300 Ω resistors → **Solve** | Req 600 Ω, I 20 mA, P 240 mW. R1 2 V, R2 4 V, R3 6 V, each 20 mA | Test 1 |
+| D3 | From D2, tap **Back**, tap **Series** so it reads **Parallel** → **Solve** | Req 54.5 Ω, I 220 mA, P 2.64 W. R1 120 mA, R2 60 mA, R3 40 mA, all 12 V | Test 2 |
+| D4 | **Add** → Resistor → type **0** → **Add** | Red message "Must be more than 0 Ω". Nothing is added | Test 4 (TC8) |
+| D5 | Keep adding resistors until there are 10 | The keypad shows "Circuit is full" and the 11th is refused | — |
+| D6 | **Clear**, add a
