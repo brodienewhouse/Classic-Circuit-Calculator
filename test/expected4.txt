@@ -1,0 +1,25 @@
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: [Add Components] 
+1. Resistor 
+2. Voltage Source 
+3. Current Source 
+0. Back 
+Enter a Number For Your Choice: Enter a Name (e.g. R1, V1, I1): Enter Resistance (ohms): Resistance must be greater than 0. Enter a new value for R2: Added R2: 150 ohms, 0 V, 0 A, 0 W
+
+--- Simpler Circuit Solver Menu ---
+1. Help 
+2. Add Components (resistors, voltage/current sources) 
+3. Series/Parallel Connection 
+4. Calculate V, I, R, P
+5. Start Front-End Display
+6. Run Tests
+0. Exit Program
+Enter a Number For Your Choice: Terminating Program 
