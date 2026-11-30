@@ -59,7 +59,7 @@ Source: a voltage source gives $I_{total} = V / R_{eq}$, a current source gives 
 ├── display/
 │   ├── CircuitSolverDisplay/ # ESP32 touch-screen front end (Arduino sketch, T5)
 │   └── TFT_eSPI_User_Setup.h # Screen settings for the TFT_eSPI library
-├── Docs/                     # Iteration reports (PDF), Excel project plan, UI preview
+├── Docs/                     # Iteration reports (PDF), Excel project plan, UI preview, board photos
 └── README.md
 ```
 
@@ -129,6 +129,25 @@ keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is bui
 See [Display checks](#display-checks-esp32) for how it is tested.
 
 ![UI preview](Docs/ui_preview.png)
+
+### On the board
+<table>
+<tr>
+<td align="center"><img src="Docs/photos/1_empty.jpg" width="260"><br>Empty circuit</td>
+<td align="center"><img src="Docs/photos/2_add_source.jpg" width="260"><br>Adding a 52 V source</td>
+<td align="center"><img src="Docs/photos/3_source_only.jpg" width="260"><br>Source added, no resistors yet</td>
+</tr>
+<tr>
+<td align="center"><img src="Docs/photos/4_add_resistor.jpg" width="260"><br>Adding R1 (853 Ω)</td>
+<td align="center"><img src="Docs/photos/5_series.jpg" width="260"><br>Six resistors in series (Req 21 MΩ)</td>
+<td align="center"><img src="Docs/photos/6_parallel.jpg" width="260"><br>Same six in parallel (Req 53.1 Ω)</td>
+</tr>
+<tr>
+<td align="center"><img src="Docs/photos/7_solved.jpg" width="260"><br>Solved: 2.48 µA, 129 µW, current flowing</td>
+<td></td>
+<td></td>
+</tr>
+</table>
 
 Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
 The sketch keeps its own copy of `components.*` and `circuit.*`; copy them from `src/` again whenever the backend changes.
