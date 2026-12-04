@@ -64,17 +64,34 @@ Source: a voltage source gives $I_{total} = V / R_{eq}$, a current source gives 
 │   ├── CircuitSolverDisplay/ # ESP32 touch-screen front end (Arduino sketch, T5)
 │   └── TFT_eSPI_User_Setup.h # Screen settings for the TFT_eSPI library
 ├── Docs/                     # Iteration reports, project plan, test case table, UI preview, board photos
+├── .vscode/tasks.json        # VS Code build task (Ctrl+Shift+B)
+├── requirements.txt          # Tools, libraries and hardware, with versions
 └── README.md
 ```
 
+## Requirements
+The full list, with versions, is in [`requirements.txt`](requirements.txt).
+
+- **Terminal program:** a C++ compiler with C++17 support (g++), and bash to run `test.sh`.
+- **Touch display (optional):** Arduino IDE, the *esp32 by Espressif Systems* board package, the TFT_eSPI and XPT2046_Touchscreen libraries, and an ESP32-2432S028R board. Setup steps are in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
+
+Getting g++:
+- **Windows:** install [MSYS2](https://www.msys2.org/), open the **MSYS2 UCRT64** terminal and run `pacman -S mingw-w64-ucrt-x86_64-gcc`. Add `C:\msys64\ucrt64\bin` to your PATH. To run `test.sh`, use WSL.
+- **Linux (Ubuntu/Debian):** `sudo apt install g++`
+- **macOS:** `xcode-select --install` (its `g++` is Apple Clang, which also builds this project)
+
+Check that it works with `g++ --version`.
+
 ## Build and Run
-You need a C++ compiler such as g++. From the repo folder:
+From the repo folder:
 
 ```bash
 g++ -std=c++17 -o circuit src/main.cpp src/tasks.cpp src/components.cpp src/circuit.cpp src/unit_tests.cpp
 ./circuit
 ```
-On Windows, run `circuit.exe` instead of `./circuit`. In VS Code, **Ctrl+Shift+B** builds every file in `src/` and makes `circuit_calculator.exe`.
+On Windows, run `circuit.exe` instead of `./circuit`.
+
+In VS Code, **Ctrl+Shift+B** runs the build task in `.vscode/tasks.json` and makes `circuit_calculator.exe`. The task uses g++ from MSYS2 at `C:\msys64\ucrt64\bin\g++.exe`. If your g++ is somewhere else, change `"command"` in that file to your g++ path (or just `g++` if it is on your PATH).
 
 ## Testing
 There are three levels of testing. Test IDs (TC, IT) match [`Docs/Classic Circuit Calculator Test Cases.xlsx`](Docs/Classic%20Circuit%20Calculator%20Test%20Cases.xlsx).
@@ -120,7 +137,7 @@ From the repo root (not `src/`):
 bash test.sh
 ```
 
-The script compiles everything in `src/` into `build/app`, runs each test, and prints `All acceptance tests passed` if every output matches. If a test fails, the script stops and shows a diff: lines starting with `-` are the expected output, and lines starting with `+` are what the program actually printed. The actual outputs are saved in `build/`.
+The script compiles everything in `src/` into `build/app`, runs each test, and prints `All acceptance tests passed` if every output matches. If a test fails, the script stops and shows a diff: lines starting with `-` are the expected output, and lines starting with `+` are what the program actually printed. The actual outputs are saved in `build/` as `actual1.txt` to `actual6.txt`.
 
 Requires bash and g++ with C++17 support. On Windows, run it in WSL.
 
@@ -160,6 +177,36 @@ Requires bash and g++ with C++17 support. On Windows, run it in WSL.
 | D8 | Help (?) → **Run tests (T6)** | Message "13/13 tests passed". The circuit already on the screen is not changed | TC27 |
 | D9 | Turn the board on with nothing added | "No parts yet" screen with an outline of the circuit, no blank screen or crash | TC24 |
 
+## Reproducing the Results
+Every result in the final report ([`Docs/Classic_Circut_Calculator_Report.pdf`](Docs/Classic_Circut_Calculator_Report.pdf)) and the presentation comes from one of the commands or checks below. Build first (see [Build and Run](#build-and-run)), or run `bash test.sh`, which builds `build/app` and saves each test's output in `build/`.
+
+### Final report
+| Result | Section | How to reproduce |
+|---|---|---|
+| Test table: TC6, TC12, TC13, TC16, TC18, TC21, IT1, IT2, IT3 | 4.1 | Menu option 6 (unit tests) |
+| Test table: TC2, TC8, TC24, TC27 | 4.1 | `bash test.sh` (acceptance tests 3, 4, 6 and 5) |
+| Test table: TC1 (Help) | 4.1 | Choose **1** at the menu; the help text prints and the menu comes back |
+| Test table: TC23 (display matches terminal) | 4.1 | Display check D2 |
+| Test table: TC28 (a failing test is reported) | 4.1 | [Seeing a failure](#unit-tests-menu-option-6) steps above |
+| Acceptance test results | 4.2 | `bash test.sh` |
+| Sample output: Calculate V, I, R, P (series 600 Ω, then parallel 54.5455 Ω) | 5.5 | Same numbers as `build/actual1.txt` and `build/actual2.txt` after `bash test.sh` (the report run typed lowercase names such as `r1`) |
+| Sample output: −50 Ω refused | 5.3 | `build/actual4.txt` |
+| Sample output: Run Tests | 5.6 | Menu option 6 (`build/actual5.txt`); the line `All acceptance tests passed` is printed by `bash test.sh` |
+| Sample output: letters at the menu | 5.7 | `build/actual3.txt` |
+| Other sample screens (menu, help, series/parallel messages) | 5.1, 5.2, 5.4 | Run the program and type the inputs shown in the report |
+
+### Presentation
+| Result | Slide | How to reproduce |
+|---|---|---|
+| 19/19 automated tests pass (13 unit + 6 acceptance) | 7, 8 | Menu option 6 prints `13/13 passed`; `bash test.sh` prints `All acceptance tests passed` |
+| Normal operation: 12 V with 100 + 200 + 300 Ω in series → 600 Ω, 0.02 A, drops 2/4/6 V (table row and "Series" bar chart) | 7 | Acceptance test 1 (`test/expected1.txt`); unit test IT1 |
+| Comparison: same three resistors in parallel → 54.5455 Ω, 0.22 A, branches 120/60/40 mA (table row and "Parallel" bar chart) | 7 | Acceptance test 2 (`test/expected2.txt`); unit test IT3 |
+| Fault case: −50 Ω refused, program asks again | 7 | Acceptance test 4 |
+| Edge case: 11th resistor refused | 7 | By hand: add 10 resistors with option 2 → 1, then choose 2 → 1 again. The program prints `Circuit is Full (Max 10 Resistors)`. On the board, display check D5 |
+| Hand check: 2 A into 4 ∥ 6 Ω → 2.4 Ω, 4.8 V, 9.6 W | 7 | Unit test UT4 (menu option 6); display check D6 |
+| 9 checks on the board | 8 | Display checks D1 to D9 |
+| Live demo: example → 12 Ω, 1 A, 12 W; switched to parallel → 3 Ω, 4 A; 0 Ω → red message | 8 | Display check D1; then tap **Back**, tap **Series** so it reads **Parallel**, and tap **Solve**; then display check D4 |
+
 ## Touch Display (ESP32)
 The same backend classes also run on an **ESP32-2432S028R** (2.8" 240×320 touch screen). Add parts with an on-screen
 keypad, switch series/parallel, and tap Solve. The circuit is drawn as it is built, and current flow is animated after solving.
@@ -197,7 +244,7 @@ See [Display checks](#display-checks-esp32) for how it is tested.
 </tr>
 </table>
 
-Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md).
+Setup (Arduino IDE, libraries, screen settings) is in [`display/CircuitSolverDisplay/README.md`](display/CircuitSolverDisplay/README.md). Library and board package versions are in [`requirements.txt`](requirements.txt).
 The sketch keeps its own copy of `components.*`, `circuit.*` and `unit_tests.*`; copy them from `src/` again whenever they change.
 
 ## Examples
@@ -218,7 +265,7 @@ A 2 A current source with 4 Ω and 6 Ω in parallel gives:
 | 1 | Project plan and repo setup | Done |
 | 2 | Classes, menu, working code | Done |
 | 3 | Run on ESP32 board with touch display | Done |
-| 4 (Final) | Testing, bug fixes, demo (Dec 11) | Done |
+| 4 (Final) | Testing, bug fixes, demo (Dec 11) | In progress |
 
 ## Tools
 C++ · Git/GitHub · Visual Studio Code · Arduino IDE (ESP32) · Claude (front end, T6 unit tests and docs, see AI disclosure in reports)
