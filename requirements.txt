@@ -1,0 +1,20 @@
+# Classic Circuit Calculator - requirements
+# C++ project: there are no pip packages to install.
+# These are the tools, libraries and hardware the project uses.
+# Versions are the newest releases as of December 2026.
+
+## Terminal program (src/, test.sh)
+g++ (GCC)                                16.2     any g++ with C++17 support works
+bash                                     any      runs test.sh; on Windows use WSL
+
+## Touch display (display/CircuitSolverDisplay/)
+Arduino IDE                              2.3.10
+esp32 by Espressif Systems               4.0.0    board package; select "ESP32 Dev Module"
+TFT_eSPI by Bodmer                       2.5.43   replace its User_Setup.h with display/TFT_eSPI_User_Setup.h
+XPT2046_Touchscreen by Paul Stoffregen   1.4.0
+
+# If the screen stays blank or the board reboots after upload, install
+# esp32 board package 2.0.17 instead (see display/CircuitSolverDisplay/README.md).
+
+## Hardware
+ESP32-2432S028R (2.8" 240x320 ILI9341 display, XPT2046 touch)
